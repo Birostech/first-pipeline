@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+    stages {
+        stage("starting"){
+            steps{
+                echo "stating the process"
+            }
+        }
+        stage("executing"){
+            steps{
+                echo "executing the process"
+            }
+        }
+        stage("running"){
+            steps{
+                sh '''
+                chmod 777 my-task.sh
+                ./my-task.sh
+                '''
+            }
+        }
+    }
+}
